@@ -3,6 +3,24 @@ entries:
   plex-media-server:
   - apiVersion: v2
     appVersion: 1.43.0
+    created: "2026-12-23T09:24:04.698084685Z"
+    description: A Helm chart for deploying a PMS server to a Kubernetes cluster
+    digest: 5369aef7150e4507ca6c8e60dc50cf11e4e13b6f84369acfbf91d406f6573124
+    home: https://www.plex.tv
+    icon: https://www.plex.tv/wp-content/themes/plex/assets/img/favicons/plex-152.png
+    keywords:
+    - plex
+    - pms
+    - Personal Media Server
+    name: plex-media-server
+    sources:
+    - https://github.com/plexinc/pms-docker
+    type: application
+    urls:
+    - https://github.com/mickkael/pms-docker/releases/download/helm-chart-1.9.1/plex-media-server-1.9.1.tgz
+    version: 1.9.1
+  - apiVersion: v2
+    appVersion: 1.43.0
     created: "2026-09-07T20:22:07.335869163Z"
     description: A Helm chart for deploying a PMS server to a Kubernetes cluster
     digest: d6b026d8ddb212d496b6aae5f23f4168506211df24bc1588ec79928309a27ff6
@@ -703,4 +721,4 @@ entries:
     urls:
     - https://github.com/plexinc/pms-docker/releases/download/helm-chart-0.1.0/plex-media-server-0.1.0.tgz
     version: 0.1.0
-generated: "2026-09-07T20:22:07.336175674Z"
+generated: "2026-12-23T09:24:04.698260157Z"
