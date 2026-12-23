@@ -77,6 +77,15 @@ pms:
   # -- Name of an existing `PersistentVolumeClaim` for the PMS database
   # NOTE: When set, 'configStorage' and 'storageClassName' are ignored.
   configExistingClaim: ""
+  
+  # -- Use a directory on the node for the PMS database instead of a PVC.
+  # When set, 'configStorage' and 'storageClassName' are ignored.
+  # Cannot be combined with 'configExistingClaim'.
+  # The data stays on one node, so pin the pod with 'nodeSelector' or 'affinity'.
+  configHostPath: ""
+
+  # -- hostPath type, only used when 'configHostPath' is set
+  configHostPathType: "DirectoryOrCreate"
 
   # Providing both name and key will add in the PLEX_CLAIM environment variable
   # with the correct secretKeyRef configuration

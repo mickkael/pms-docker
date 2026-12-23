@@ -53,7 +53,15 @@ spec:
       priorityClassName: {{ .Values.priorityClassName | quote }}
       {{- end }}
       volumes:
+      {{- if .Values.pms.configHostPath }}
       {{- if .Values.pms.configExistingClaim }}
+      {{- fail "pms.configHostPath and pms.configExistingClaim are mutually exclusive" }}
+      {{- end }}
+      - name: pms-config
+        hostPath:
+          path: {{ .Values.pms.configHostPath | quote }}
+          type: {{ .Values.pms.configHostPathType | default "DirectoryOrCreate" | quote }}
+      {{- else if .Values.pms.configExistingClaim }}
       - name: pms-config
         persistentVolumeClaim:
           claimName: {{ .Values.pms.configExistingClaim | quote }}
@@ -235,7 +243,7 @@ spec:
       {{- with .Values.extraContainers }}
 {{- toYaml . | nindent 6 }}
       {{- end }}
-  {{- if not .Values.pms.configExistingClaim }}
+  {{- if not (or .Values.pms.configExistingClaim .Values.pms.configHostPath) }}
   volumeClaimTemplates:
   - apiVersion: v1
     kind: PersistentVolumeClaim
